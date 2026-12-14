@@ -47,3 +47,4 @@ Rules:
 | [NX-DEC-034](NX-DEC-034.md) | Secure interconnect parameters and secure address-space attributes | SELECTED | NX-REQ-033, NX-REQ-119 |
 | [NX-DEC-035](NX-DEC-035.md) | DDR4 ingress and fabric behaviour approved as proposed | SELECTED | NX-REQ-030, NX-REQ-076 to NX-REQ-081 |
 | [NX-DEC-036](NX-DEC-036.md) | Fabric structure, master placement and connectivity matrix approved | SELECTED | NX-REQ-049 to NX-REQ-052, NX-REQ-064, NX-REQ-093, NX-REQ-120, NX-REQ-121 |
+| [NX-DEC-037](NX-DEC-037.md) | AXI-3 to AXI-0 bridge and fabric bridge behaviour for memory accesses approved | SELECTED | NX-REQ-122, NX-REQ-123 |

@@ -8,7 +8,7 @@
 | Status | DRAFT |
 | Owner | Dinesh |
 | Reviewer / Approver | Dinesh (interim, not independent); no approval record exists yet |
-| Version | 0.3.14-draft |
+| Version | 0.3.15-draft |
 | 0.3.6-draft | 2026-11-13 | NX-DEC-030: the proposed address maps, access policy, boundary rules and the secure map are SELECTED (NX-REQ-028, NX-REQ-053, NX-REQ-054, NX-REQ-102 to NX-REQ-104, NX-REQ-106 to NX-REQ-108); the row for NX-ARCH-GAP-002 is removed from the open items because the gap is closed; NX-INT-012, NX-INT-024 and NX-INT-025 are SELECTED |
 | 0.3.7-draft | 2026-11-13 | NX-REQ-112 (PROPOSED): the peripheral register space is divided into APB-0 and APB-1 windows and per-instance windows; the open-item row for NX-ARCH-OI-036 is PROPOSED; Appendix B updated |
 | 0.3.8-draft | 2026-11-13 | NX-DEC-031: NX-REQ-029 is SELECTED (the owner confirmed the 40-bit width for every application master) and the open-item row for NX-ARCH-GAP-003 is removed; the decision range is NX-DEC-001 to NX-DEC-032 |
@@ -18,6 +18,7 @@
 | 0.3.12-draft | 2026-11-13 | NX-DEC-034: NX-REQ-033 (secure interconnect parameters) and NX-REQ-119 (secure address-space attributes) are SELECTED; the rows for the secure interconnect and the secure address space and NX-INT-011 updated; the decision range is NX-DEC-001 to NX-DEC-035 |
 | 0.3.13-draft | 2026-11-14 | NX-DEC-035: the DDR4 ingress, bandwidth sizing, arbitration classes and fabric behaviour (NX-REQ-030, NX-REQ-076 to NX-REQ-081) are SELECTED; NX-REQ-120 (master-to-memory connectivity matrix, PROPOSED) and the open-item row for NX-ARCH-OI-040 added; the decision range is NX-DEC-001 to NX-DEC-035 |
 | 0.3.14-draft | 2026-11-15 | NX-DEC-036: the Memory Access Crossbar, fabric roles and master placement, APB bridge parameters, DDR4-3200 target, DMA controller placement and the connectivity matrix are SELECTED (NX-REQ-049 to NX-REQ-052, 064, 093, 120); NX-REQ-121 (AXI-0 to AXI-1 bridge for the C910, SELECTED) and NX-REQ-122 (AXI-3 to AXI-0 bridge, PROPOSED) added; NX-INT-003, NX-INT-004 and NX-INT-020 are SELECTED; the open-item row for NX-ARCH-OI-040 is replaced by NX-ARCH-OI-041; the decision range is NX-DEC-001 to NX-DEC-036 |
+| 0.3.15-draft | 2026-11-16 | NX-DEC-037: the AXI-3 to AXI-0 bridge (NX-REQ-122) and the behaviour of memory accesses through the fabric bridges (NX-REQ-123) are SELECTED; the two open-item rows for them are removed; the decision range is NX-DEC-001 to NX-DEC-037 |
 | Last Updated | 2026-11-12 |
 | Authority | DERIVED (not AUTHORITATIVE) |
 | Related Tasks / Milestones | KOS-NEXUS-085; NX-M1 |
@@ -25,7 +26,7 @@
 
 ## Purpose
 
-**PRELIMINARY PLANNING DATASHEET, NOT A PRODUCT SPECIFICATION.** This datasheet lists the planned blocks of the Kritva Nexus SoC, a consolidated feature summary, the planned external interfaces, the planned internal connectivity and the individual features of each block. It is a derived, non-authoritative summary of the [requirements register](../requirements/REQUIREMENTS.md) (NX-REQ-001 to NX-REQ-116), the [decision records](../decisions/DECISIONS.md) (NX-DEC-001 to NX-DEC-036) and the interface register in the [system architecture](../architecture/SYSTEM_ARCHITECTURE.md) (NX-INT-001 to NX-INT-025). Where it differs from them, the register and the approved decision records win. It adds no value of its own.
+**PRELIMINARY PLANNING DATASHEET, NOT A PRODUCT SPECIFICATION.** This datasheet lists the planned blocks of the Kritva Nexus SoC, a consolidated feature summary, the planned external interfaces, the planned internal connectivity and the individual features of each block. It is a derived, non-authoritative summary of the [requirements register](../requirements/REQUIREMENTS.md) (NX-REQ-001 to NX-REQ-116), the [decision records](../decisions/DECISIONS.md) (NX-DEC-001 to NX-DEC-037) and the interface register in the [system architecture](../architecture/SYSTEM_ARCHITECTURE.md) (NX-INT-001 to NX-INT-025). Where it differs from them, the register and the approved decision records win. It adds no value of its own.
 
 No RTL, FPGA image or silicon exists, and no figure here is measured. "Planned" means required by the register; it does not mean built. Every row names the requirements it restates and their label: **SELECTED** (an owner decision is recorded), **PROPOSED** (recommended, not approved, shown as preliminary and not committed) or **OPEN** (not yet defined). Where the requirements of one row carry different labels, the label column gives each label with its requirement numbers. A frequency, bandwidth, TOPS or power figure is a target or a planning figure, never an achieved result.
 
@@ -109,7 +110,8 @@ This table accompanies Figure 1. It states what the registers say about each ext
 | Master placement | C910 on AXI-0; ISP, NPU and camera DMA on AXI-1; display, Ethernet and storage DMA on AXI-2; peripheral and I2S DMA on AXI-3, served by the DMA controller | SELECTED | 051, 093 |
 | Master-to-memory connectivity | Which master reaches which region of the application address map, held in architecture/maps/connectivity.yaml and checked structurally; no master reaches DDR4 except through the crossbar, only the C910 and the DMA controller reach the peripheral register space, and a master reaches a region on another fabric only through a listed bridge; System SRAM is on AXI-0 and the OSPI controllers are on AXI-3 | SELECTED | 120 |
 | AXI-0 to AXI-1 bridge | The C910 has read and write access to the camera frame pool, the ISP SRAM and the NPU SRAM; no other master crosses a fabric bridge to them | SELECTED | 121 |
-| AXI-3 to AXI-0 bridge | Lets the DMA controller and the boot window bridge on AXI-3 reach System SRAM on AXI-0; a proposal, not decided | PROPOSED | 122 |
+| Fabric bridge behaviour for memory accesses | INCR bursts up to 16 beats within 4 KiB, width conversion in the bridge, AXI ordering per ID, 8 reads and 8 writes outstanding, matrix enforced before issue, 4096-cycle timeout with SLVERR, SLVERR for in-flight accesses at reset; sizing choices, not measurements | SELECTED | 123 |
+| AXI-3 to AXI-0 bridge | Lets the DMA controller and the boot window bridge on AXI-3 reach System SRAM on AXI-0; approved by the owner | SELECTED | 122 |
 | Fabric behaviour | AXI4, address decode, DECERR for an unmapped address, AxQOS carried | SELECTED | 079 |
 | Memory Access Crossbar | Separate crossbar with four fabric ingress ports: arbitration, QoS, address decode, access protection | SELECTED | 049 |
 | Arbitration classes | Four classes in priority order: display; Ethernet DMA; C910; NPU and other DMA; no starvation of the lowest | SELECTED | 078 |
@@ -246,8 +248,6 @@ Peripheral rows select the counts only (NX-DEC-020); capabilities, timing and pi
 | Debug lifecycle and authorisation (NX-ARCH-OI-020, no requirement yet) | OPEN | none (NX-ARCH-OI-020) |
 | Privilege levels, lock states, security interrupt and fault response of the secure space (NX-ARCH-OI-021, no requirement yet) | OPEN | none (NX-ARCH-OI-021) |
 | Bit fields of every register (NX-ARCH-OI-039, no requirement yet) | OPEN | none (NX-ARCH-OI-039) |
-| Behaviour of memory accesses through the fabric bridges: bursts, ordering, width conversion, protection, timeout and reset (NX-ARCH-OI-041, no requirement yet) | OPEN | none (NX-ARCH-OI-041) |
-| AXI-3 to AXI-0 bridge for the access of the DMA controller and the boot window bridge to System SRAM | PROPOSED | 122 |
 | DMA request mapping, descriptor format, coherency, power domain and wake-up (NX-ARCH-OI-035, no requirement yet) | OPEN | none (NX-ARCH-OI-035) |
 | C910 CPU selection | PROPOSED | 001 |
 | Every frequency, TOPS and power figure is a target or planning figure only | SELECTED (077); PROPOSED (046, 059, 066) | 046, 059, 066, 077 |
@@ -288,6 +288,6 @@ This table shows where each group of requirements is restated. NX-REQ-027 is SUP
 | 008, 019 to 026, 040, 041 | 1, 2, 3, 5, 8 |
 | 009 to 014, 032 to 039 | 1, 2, 9 |
 | 017, 018, 031, 057 to 063, 066 | 1, 2, 3, 5, 9, 10 |
-| 028, 029, 053, 054, 101 to 122 | 1, 4, 5, 9, 10 |
+| 028, 029, 053, 054, 101 to 123 | 1, 4, 5, 9, 10 |
 | 082 to 091 | 1, 10 |
 | 092 to 100 | 1, 2, 5, 7, 10 |

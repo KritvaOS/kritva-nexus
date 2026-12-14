@@ -5,10 +5,10 @@
 | Document ID | KOS-NEXUS-ARCH-002 |
 | Repository | `KritvaOS/kritva-nexus` |
 | Document Type | Specification |
-| Status | DRAFT (NX-ARCH-GAP-001 and NX-ARCH-GAP-004 decided by the owner, sections 3, 4 and 6 SELECTED in NX-DEC-021, NX-DEC-022 and NX-DEC-035; the fabric roles, the master placement and the connectivity matrix of section 7 SELECTED in NX-DEC-036 except the AXI-3 to AXI-0 bridge, which is PROPOSED; the document itself has no approval record) |
+| Status | DRAFT (NX-ARCH-GAP-001 and NX-ARCH-GAP-004 decided by the owner, sections 3, 4 and 6 SELECTED in NX-DEC-021, NX-DEC-022 and NX-DEC-035; the fabric roles, the master placement and the connectivity matrix of section 7 SELECTED in NX-DEC-036 and NX-DEC-037; the document itself has no approval record) |
 | Owner | Dinesh |
 | Reviewer / Approver | Dinesh (interim, not independent) |
-| Version | 0.3.0-draft |
+| Version | 0.4.0-draft |
 | Last Updated | 2026-11-13 |
 | Authority | INPUT (not AUTHORITATIVE until the owner approves it) |
 | Related Tasks / Milestones | KOS-NEXUS-007; NX-M1 |
@@ -20,7 +20,7 @@ This document specifies the application AXI and memory-access architecture of th
 
 ## 1. Status of this part
 
-Section 3 records the owner's decisions for NX-ARCH-GAP-001 (SELECTED: NX-DEC-021 and NX-DEC-022, NX-REQ-067 to NX-REQ-075); that gap is closed with the residual items listed in 3.4. The resolution of NX-ARCH-GAP-004 and the fabric behaviour of section 6 are SELECTED (NX-DEC-035). The fabric roles and widths, the master placement, the Memory Access Crossbar and the connectivity matrix of section 7 are SELECTED (NX-DEC-036), except the AXI-3 to AXI-0 bridge, which is PROPOSED (NX-REQ-122). The owner asked that no item stay OPEN; a PROPOSED item is changed later by change request (4.6). After a decision, the owner's wording is recorded as an NX-DEC record, the requirement is updated with a changelog entry, and this document is corrected. A recommendation from an agent or another AI tool does not make a choice SELECTED. Figures are theoretical interface arithmetic or assumptions, not measured results; no timing, bandwidth or latency result exists.
+Section 3 records the owner's decisions for NX-ARCH-GAP-001 (SELECTED: NX-DEC-021 and NX-DEC-022, NX-REQ-067 to NX-REQ-075); that gap is closed with the residual items listed in 3.4. The resolution of NX-ARCH-GAP-004 and the fabric behaviour of section 6 are SELECTED (NX-DEC-035). The fabric roles and widths, the master placement, the Memory Access Crossbar and the connectivity matrix of section 7 are SELECTED (NX-DEC-036), as are the AXI-3 to AXI-0 bridge and the behaviour of memory accesses through the fabric bridges (NX-DEC-037). The owner asked that no item stay OPEN; a PROPOSED item is changed later by change request (4.6). After a decision, the owner's wording is recorded as an NX-DEC record, the requirement is updated with a changelog entry, and this document is corrected. A recommendation from an agent or another AI tool does not make a choice SELECTED. Figures are theoretical interface arithmetic or assumptions, not measured results; no timing, bandwidth or latency result exists.
 
 Section 7 adds the connectivity matrix. The secure fabric is described by the secure address map and the two crossings of KOS-NEXUS-008.
 
@@ -171,9 +171,23 @@ These close the open items NX-ARCH-OI-004, NX-ARCH-OI-033 and NX-ARCH-OI-034 (NX
 
 The timeout value of 1024 cycles and the other figures are SELECTED (NX-DEC-035); the C910 configuration check (NX-ARCH-OI-001) is handled with the address-map work.
 
+### 6.1 Memory accesses through the fabric bridges (SELECTED, NX-DEC-037)
+
+These values apply to the bridges AXI-0 to AXI-1, AXI-0 to AXI-3 and AXI-3 to AXI-0 (NX-REQ-123, NX-ARCH-OI-041 closed). They are sizing choices, not measurements. NX-REQ-072 to NX-REQ-075 stay as they are for the C910 APB register accesses.
+
+| Area | Value | Requirement |
+|---|---|---|
+| Bursts | INCR bursts of up to 16 beats, never crossing a 4 KiB boundary; the bridge splits a burst when its width changes; FIXED and WRAP bursts return SLVERR | NX-REQ-123 |
+| Width conversion | 128 to 256 bits on AXI-0 to AXI-1; 128 to 64 bits and 64 to 128 bits on the bridges between AXI-0 and AXI-3; byte strobes preserved; the clock crossing is inside each bridge | NX-REQ-123 |
+| Ordering | AXI ordering per ID; the bridge adds source bits to the ID so that a response returns to its master; reads and writes are independent; no ordering between different bridges | NX-REQ-123 |
+| Outstanding transactions | 8 reads and 8 writes per bridge; AXI backpressure at the limit | NX-REQ-123 |
+| Protection | The connectivity matrix of section 7 is enforced before an access is issued, so a master without a listed link receives SLVERR; AxPROT is passed through unchanged; secure resources are unreachable | NX-REQ-123, NX-REQ-120 |
+| Timeout | 4096 bridge-clock cycles; the bridge returns SLVERR, discards a late completion, records the event in a status register and raises an error interrupt | NX-REQ-123 |
+| Reset | An in-flight access at bridge or target reset completes with SLVERR; no new access is issued until both sides are out of reset | NX-REQ-123 |
+
 ## 7. Connectivity matrix (SELECTED, NX-DEC-036)
 
-Source: [maps/connectivity.yaml](maps/connectivity.yaml) (NX-REQ-120, SELECTED in NX-DEC-036). The five tables below are generated from that file and checked by `scripts/check_address_maps.py`. They show which master reaches which region of the application address map. A master has no path to a region that the matrix does not list for it; an access to such a region returns SLVERR and an unmapped address returns DECERR (NX-REQ-104). The matrix is a statement of the intended paths, not a measurement: no bandwidth, latency or ordering result exists, and the checker is structural only. The only PROPOSED row is the AXI-3 to AXI-0 bridge (NX-REQ-122).
+Source: [maps/connectivity.yaml](maps/connectivity.yaml) (NX-REQ-120, SELECTED in NX-DEC-036). The five tables below are generated from that file and checked by `scripts/check_address_maps.py`. They show which master reaches which region of the application address map. A master has no path to a region that the matrix does not list for it; an access to such a region returns SLVERR and an unmapped address returns DECERR (NX-REQ-104). The matrix is a statement of the intended paths, not a measurement: no bandwidth, latency or ordering result exists, and the checker is structural only. Every row is SELECTED; the AXI-3 to AXI-0 bridge is NX-REQ-122 (NX-DEC-037).
 
 ### 7.1 Fabrics
 
@@ -222,9 +236,9 @@ Attached to a fabric means the region is a slave on that fabric: System SRAM on 
 |---|---|---|---|
 | AXI-0 | AXI-1 | SELECTED | 121 |
 | AXI-0 | AXI-3 | SELECTED | 067 |
-| AXI-3 | AXI-0 | PROPOSED | 122 |
+| AXI-3 | AXI-0 | SELECTED | 122 |
 
-A master reaches a region that is attached to another fabric only through a bridge listed here, from the fabric of the master to the fabric of the region. AXI-0 to AXI-1 gives the C910 access to the AXI-1 local memories (NX-REQ-121). AXI-0 to AXI-3 is the C910 route of NX-REQ-067; it also carries the C910 accesses to the OSPI NOR window and the OSPI PSRAM, which sit on AXI-3. AXI-3 to AXI-0 lets the DMA controller and the boot window bridge on AXI-3 reach System SRAM on AXI-0 and is PROPOSED (NX-REQ-122). The behaviour of NX-REQ-072 to NX-REQ-075 (default deny, ordering, single-beat bursts, reset) is defined for the APB register accesses of the C910; it is not extended to memory accesses. The burst, ordering, width conversion, protection, timeout and reset behaviour of memory accesses through these bridges is OPEN (NX-ARCH-OI-041).
+A master reaches a region that is attached to another fabric only through a bridge listed here, from the fabric of the master to the fabric of the region. AXI-0 to AXI-1 gives the C910 access to the AXI-1 local memories (NX-REQ-121). AXI-0 to AXI-3 is the C910 route of NX-REQ-067; it also carries the C910 accesses to the OSPI NOR window and the OSPI PSRAM, which sit on AXI-3. AXI-3 to AXI-0 lets the DMA controller and the boot window bridge on AXI-3 reach System SRAM on AXI-0 (NX-REQ-122, NX-DEC-037). The behaviour of NX-REQ-072 to NX-REQ-075 (default deny, ordering, single-beat bursts, reset) is defined for the APB register accesses of the C910 and is not extended to memory accesses; the behaviour of memory accesses through these bridges is in section 6.1 (NX-REQ-123).
 
 ### 7.5 Connectivity matrix
 
@@ -241,4 +255,4 @@ A master reaches a region that is attached to another fabric only through a brid
 | DMA controller | AXI-3 | rw | - | - | - | rw | r | rw | rw |
 | Boot window bridge | AXI-3 | rw | - | - | - | - | - | - | - |
 
-The cell shows the access that the master has: r for read, w for write, - for no path. The access never exceeds the permissions of the region in application_map.yaml (the OSPI NOR window is read-only, and program and erase go only through the NOR controller registers, NX-REQ-111). The C910 reaches the camera frame pool, the ISP SRAM and the NPU SRAM through the AXI-0 to AXI-1 bridge (NX-REQ-121); no other master crosses a fabric bridge to them. The links of the DMA controller and of the boot window bridge to System SRAM depend on the PROPOSED AXI-3 to AXI-0 bridge (NX-REQ-122).
+The cell shows the access that the master has: r for read, w for write, - for no path. The access never exceeds the permissions of the region in application_map.yaml (the OSPI NOR window is read-only, and program and erase go only through the NOR controller registers, NX-REQ-111). The C910 reaches the camera frame pool, the ISP SRAM and the NPU SRAM through the AXI-0 to AXI-1 bridge (NX-REQ-121); no other master crosses a fabric bridge to them. The links of the DMA controller and of the boot window bridge to System SRAM go through the AXI-3 to AXI-0 bridge (NX-REQ-122).
