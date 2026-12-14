@@ -292,7 +292,7 @@ class AddressMapChecker(unittest.TestCase):
         self.has("duplicate bridge AXI-0 to AXI-3")
 
     def test_connectivity_bridge_table_drift(self):
-        self.t.edit("architecture/INTERCONNECT_SPECIFICATION.md", "| AXI-3 | AXI-0 | PROPOSED | 122 |", "| AXI-3 | AXI-0 | SELECTED | 122 |")
+        self.t.edit("architecture/INTERCONNECT_SPECIFICATION.md", "| AXI-3 | AXI-0 | SELECTED | 122 |", "| AXI-3 | AXI-0 | PROPOSED | 122 |")
         self.has("row 'AXI-3' differs from the file")
 
 

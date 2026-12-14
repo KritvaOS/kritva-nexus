@@ -1,11 +1,11 @@
 # Kritva Nexus application connectivity (KOS-NEXUS-007).
 # Single machine-readable source of the master-to-memory connectivity: fabrics, masters, region attachments and links.
-# Label: SELECTED (NX-REQ-120, NX-DEC-036), except the AXI-3 to AXI-0 bridge, which is PROPOSED (NX-REQ-122).
+# Label: SELECTED (NX-REQ-120, NX-DEC-036), including the AXI-3 to AXI-0 bridge (NX-REQ-122, NX-DEC-037).
 # Region names are those of application_map.yaml. A master has no path to a region that no link lists (default deny, NX-REQ-104).
 # A master reaches a region attached to another fabric only through a bridge listed under bridges. Attachment 'open' would mean the point where the region joins the fabrics is not defined (no region is open since NX-DEC-036).
 space: connectivity
 document: KOS-NEXUS-CONN-001
-version: 0.2.0-draft
+version: 0.3.0-draft
 connectivity_label: SELECTED
 connectivity_records: [NX-REQ-120]
 fabrics:
@@ -114,7 +114,7 @@ bridges:
     records: [NX-REQ-067]
   - from: AXI-3
     to: AXI-0
-    label: PROPOSED
+    label: SELECTED
     records: [NX-REQ-122]
 links:
   - master: C910 cluster

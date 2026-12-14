@@ -8,8 +8,8 @@
 | Status | DRAFT |
 | Owner | Dinesh |
 | Reviewer / Approver | Dinesh (interim, not independent) |
-| Version | 0.1.12-draft |
-| Last Updated | 2026-11-15 |
+| Version | 0.1.13-draft |
+| Last Updated | 2026-11-16 |
 | Authority | REFERENCE (not evidence) |
 | Related Tasks / Milestones | None (repository working rule); NX-M1 |
 | Related Documents | [NX-DEC-028](../decisions/NX-DEC-028.md); [NX-DEC-024](../decisions/NX-DEC-024.md); [AGENTS.md](../AGENTS.md); [CONTRIBUTING.md](../CONTRIBUTING.md) |
@@ -35,6 +35,7 @@ This is the one file that lists the Claude sessions that helped write commits in
 | 2026-11-13 | session_01KqgaDkHBpV3gbQLqZQqZgm | Same session. Work of 2026-11-13: KOS-NEXUS-008 owner review answers recorded as NX-DEC-029 (NX-REQ-109 to NX-REQ-111), memory architecture 0.4.0-draft, datasheet revision 0.3.5-draft; test fix for the System SRAM record list; NX-DEC-030 (approval of the PROPOSED architecture items), memory architecture 0.5.0-draft, datasheet revision 0.3.6-draft; NX-REQ-112 (peripheral register windows, PROPOSED), map checker extension, datasheet revision 0.3.7-draft; NX-DEC-031 (40-bit width for every application master) and NX-DEC-032 (address-map-check required), datasheet revision 0.3.8-draft; NX-REQ-113 to NX-REQ-116 (crossing details and application interrupt controller baseline, PROPOSED), datasheet revision 0.3.9-draft; NX-DEC-033 (approval of NX-REQ-112 to NX-REQ-116), datasheet revision 0.3.10-draft; register layouts and secure attributes proposed (NX-REQ-117 to NX-REQ-119), datasheet revision 0.3.11-draft; NX-DEC-034 (secure width and attributes selected), datasheet revision 0.3.12-draft; KOS-NEXUS-008 moved to IN_REVIEW and then ACCEPTED |
 | 2026-11-14 | session_01KqgaDkHBpV3gbQLqZQqZgm | Same session. Work of 2026-11-14: KOS-NEXUS-007 owner approval of the DDR4 ingress and fabric behaviour recorded as NX-DEC-035 (NX-REQ-030, NX-REQ-076 to NX-REQ-081), the connectivity matrix (NX-REQ-120, architecture/maps/connectivity.yaml, interconnect specification 0.2.0-draft), checker extension, datasheet revision 0.3.13-draft |
 | 2026-11-15 | session_01KqgaDkHBpV3gbQLqZQqZgm | Same session. Work of 2026-11-15: KOS-NEXUS-007 owner approval of the fabric items and the connectivity matrix recorded as NX-DEC-036 (NX-REQ-049 to NX-REQ-052, 064, 093, 120, 121; NX-REQ-122 proposed), bridges in connectivity.yaml and the checker, interconnect specification 0.3.0-draft, datasheet revision 0.3.14-draft |
+| 2026-11-16 | session_01KqgaDkHBpV3gbQLqZQqZgm | Same session. Work of 2026-11-16: KOS-NEXUS-007 owner approval of the AXI-3 to AXI-0 bridge and of the fabric bridge behaviour for memory accesses recorded as NX-DEC-037 (NX-REQ-122, NX-REQ-123), interconnect specification 0.4.0-draft, datasheet revision 0.3.15-draft |
 
 ## History
 
@@ -53,3 +54,4 @@ This is the one file that lists the Claude sessions that helped write commits in
 | 0.1.10-draft | 2026-11-13 | Row for 2026-11-13 extended again |
 | 0.1.11-draft | 2026-11-14 | Row for 2026-11-14 added |
 | 0.1.12-draft | 2026-11-15 | Row for 2026-11-15 added |
+| 0.1.13-draft | 2026-11-16 | Row for 2026-11-16 added |
